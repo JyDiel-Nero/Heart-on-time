@@ -1,0 +1,89 @@
+backend:
+  name: github
+  repo: JyDiel-Nero/coeur-assaisonne
+  branch: main
+  base_url: https://REMPLACER-PAR-VOTRE-DOMAINE
+  auth_endpoint: /api/auth
+media_folder: images/uploads
+public_folder: /images/uploads
+locale: fr
+collections:
+  - name: pages
+    label: "Textes des pages"
+    files:
+      - name: site
+        label: "Marque, menu, pied de page"
+        file: data/site.json
+        fields:
+          - {name: brand, label: "Nom de marque (en-tête)", widget: string}
+          - {name: nav_accueil, label: "Menu : accueil", widget: string}
+          - {name: nav_integrale, label: "Menu : Intégrale", widget: string}
+          - {name: nav_acheter, label: "Menu : Acheter", widget: string}
+          - {name: retour_accueil, label: "Lien « retour » vers l’accueil (bas de page)", widget: string}
+          - {name: footer, label: "Pied de page : phrase", widget: string}
+          - {name: signature, label: "Pied de page : signature", widget: string}
+      - name: home
+        label: "Accueil (Le Cadran)"
+        file: data/home.json
+        fields:
+          - {name: eyebrow, label: "Sur-titre", widget: string}
+          - {name: title, label: "Titre", widget: string}
+          - {name: subtitle, label: "Sous-titre", widget: string}
+          - {name: quote, label: "Citation", widget: text}
+          - {name: intro1, label: "Introduction, paragraphe 1", widget: text}
+          - {name: intro2, label: "Introduction, paragraphe 2", widget: text}
+          - {name: map_titre, label: "Titre de la MAP des saisons", widget: string}
+          - {name: map_texte, label: "Texte de la MAP des saisons", widget: text}
+          - {name: cta, label: "Lien vers l’Intégrale", widget: string}
+      - name: integrale
+        label: "L’Intégrale"
+        file: data/integrale.json
+        fields:
+          - {name: eyebrow, label: "Sur-titre", widget: string}
+          - {name: title, label: "Titre", widget: string}
+          - {name: corps, label: "Contenu (## titre, ### sous-titre, - liste, > citation)", widget: markdown}
+  - name: tomes
+    label: "Les quatre tomes"
+    files:
+      - name: tome1
+        label: "Tome 1 — or et blanc"
+        file: data/tome1.json
+        fields: &tome
+          - {name: nav, label: "Libellé du menu", widget: string}
+          - {name: num, label: "Numéro (ex. Recueil 1)", widget: string}
+          - {name: title, label: "Titre du recueil", widget: string}
+          - {name: periode, label: "Période", widget: string}
+          - {name: traverse, label: "Ce que le recueil traverse", widget: string}
+          - {name: lead, label: "Texte de présentation", widget: text}
+          - {name: tonalite, label: "Tonalité", widget: string}
+          - {name: couleur_label, label: "Intitulé « Couleur »", widget: string}
+          - {name: couleur_texte, label: "Couleurs (texte)", widget: string}
+          - {name: couleur1, label: "Pastille 1", widget: color}
+          - {name: couleur2, label: "Pastille 2", widget: color}
+          - {name: musique, label: "Références musicales", widget: string}
+      - {name: tome2, label: "Tome 2 — ocre et terra cotta", file: data/tome2.json, fields: *tome}
+      - {name: tome3, label: "Tome 3 — bleu nuit et argent", file: data/tome3.json, fields: *tome}
+      - {name: tome4, label: "Tome 4 — vert tendre et rose", file: data/tome4.json, fields: *tome}
+  - name: achats
+    label: "Acheter les livres"
+    files:
+      - name: achats
+        label: "Liens d’achat"
+        file: data/achats.json
+        fields:
+          - {name: titre, label: "Titre de la page", widget: string}
+          - {name: intro, label: "Texte d’introduction", widget: text}
+          - {name: titre_bloc, label: "Titre du bloc d’achat (pages des tomes)", widget: string}
+          - {name: bientot, label: "Message si aucun lien", widget: string}
+          - {name: label_numerique, label: "Intitulé « numérique »", widget: string}
+          - {name: label_physique, label: "Intitulé « physique »", widget: string}
+          - name: liens
+            label: "Liens d’achat"
+            widget: list
+            summary: "{{fields.livre}} · {{fields.format}} · {{fields.boutique}}"
+            fields:
+              - {name: livre, label: "Livre", widget: select, options: [{label: "Tome 1", value: ete}, {label: "Tome 2", value: desert}, {label: "Tome 3", value: oasis}, {label: "Tome 4", value: printemps}, {label: "L’Intégrale", value: integrale}]}
+              - {name: format, label: "Format", widget: select, options: [{label: "Livre numérique", value: numerique}, {label: "Livre physique", value: physique}]}
+              - {name: boutique, label: "Nom de la boutique (texte du bouton)", widget: string}
+              - {name: url, label: "Lien (https://…)", widget: string}
+              - {name: actif, label: "Afficher ce lien", widget: boolean, default: true}

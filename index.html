@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cœur assaisonné — JyDiel In-Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Merriweather:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+--bg:#faf6ec;--ink:#2a2418;--mut:#7a6f55;--a:#8f6b1f;--b:#c9a96e;--card:#fffdf7;--ln:rgba(143,107,31,.28)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body.t1{--bg:#fffdf7;--ink:#2b2514;--mut:#7a6d4a;--a:#a8841f;--b:#fff;--card:#fff;--ln:rgba(168,132,31,.3)}
+body.t2{--bg:#fbf2e9;--ink:#2a1a10;--mut:#85604a;--a:#b5651d;--b:#c4553d;--card:#fff8f1;--ln:rgba(181,101,29,.3)}
+body.t3{--bg:#eef1f7;--ink:#14213d;--mut:#5b6478;--a:#1c2b4b;--b:#8e98ab;--card:#f8f9fc;--ln:rgba(28,43,75,.25)}
+body.t4{--bg:#f3faee;--ink:#1f2a22;--mut:#5e7262;--a:#4f8a3c;--b:#d9728b;--card:#fbfff8;--ln:rgba(79,138,60,.3)}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme="light"]){color-scheme:dark;--bg:#03050a;--ink:#d9c9a3;--mut:#9a8c6a;--a:#e8c98a;--b:#c9a96e;--card:#080e1a;--ln:rgba(201,169,110,.22)}
+:root:not([data-theme="light"]) body.t1{--bg:#0c0a05;--ink:#f6f1e3;--mut:#bdb190;--a:#d4af37;--b:#fff;--card:#15120a;--ln:rgba(212,175,55,.3)}
+:root:not([data-theme="light"]) body.t2{--bg:#1b0f08;--ink:#f0dcc8;--mut:#c09a7c;--a:#e08a3c;--b:#e2725b;--card:#26150c;--ln:rgba(224,138,60,.3)}
+:root:not([data-theme="light"]) body.t3{--bg:#0a1226;--ink:#dfe5f0;--mut:#9aa6bd;--a:#c0c8d6;--b:#4a6aa8;--card:#101b36;--ln:rgba(192,200,214,.25)}
+:root:not([data-theme="light"]) body.t4{--bg:#0d1a12;--ink:#e4f1de;--mut:#9db79f;--a:#b5d99c;--b:#f2a7b8;--card:#142418;--ln:rgba(181,217,156,.28)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#03050a;--ink:#d9c9a3;--mut:#9a8c6a;--a:#e8c98a;--b:#c9a96e;--card:#080e1a;--ln:rgba(201,169,110,.22)}
+:root[data-theme="dark"] body.t1{--bg:#0c0a05;--ink:#f6f1e3;--mut:#bdb190;--a:#d4af37;--b:#fff;--card:#15120a;--ln:rgba(212,175,55,.3)}
+:root[data-theme="dark"] body.t2{--bg:#1b0f08;--ink:#f0dcc8;--mut:#c09a7c;--a:#e08a3c;--b:#e2725b;--card:#26150c;--ln:rgba(224,138,60,.3)}
+:root[data-theme="dark"] body.t3{--bg:#0a1226;--ink:#dfe5f0;--mut:#9aa6bd;--a:#c0c8d6;--b:#4a6aa8;--card:#101b36;--ln:rgba(192,200,214,.25)}
+:root[data-theme="dark"] body.t4{--bg:#0d1a12;--ink:#e4f1de;--mut:#9db79f;--a:#b5d99c;--b:#f2a7b8;--card:#142418;--ln:rgba(181,217,156,.28)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.85 Merriweather,Georgia,serif;transition:background .5s,color .5s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:14px;padding:10px 18px}
+.br{font:italic 400 20px 'Cormorant Garamond',Georgia,serif;color:var(--a);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav a{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-decoration:none;padding:6px 10px;white-space:nowrap;border-bottom:1px solid transparent}
+nav a.cur,nav a:hover{color:var(--a);border-color:var(--a)}
+#th{background:none;border:1px solid var(--ln);color:var(--a);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:56px 22px 30px;background:radial-gradient(ellipse 80% 40% at 50% 0,color-mix(in srgb,var(--a) 13%,transparent),transparent)}
+.v{display:none}.v.on{display:block;animation:in .8s ease both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){.v.on{animation:none}}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400;color:var(--a);line-height:1.15;margin:0}
+h1{font-size:clamp(40px,8vw,72px)}h2{font-size:clamp(26px,4vw,36px);margin:44px 0 12px}
+.eb{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut);margin:0 0 14px}
+.sub{font:italic 400 clamp(18px,3vw,22px)/1.5 'Cormorant Garamond',Georgia,serif;color:var(--mut);margin:10px 0 0}
+.bar{height:3px;width:120px;background:linear-gradient(90deg,var(--a),var(--b));margin:28px 0}
+q{display:block;quotes:none;font:italic 400 clamp(22px,3.4vw,30px)/1.5 'Cormorant Garamond',Georgia,serif;color:var(--ink);border-left:3px solid var(--a);padding-left:20px;margin:34px 0}
+p{margin:0 0 18px}.lead{font-size:17px}
+dl{margin:34px 0;border-top:1px solid var(--ln)}
+dl div{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--ln)}
+dt{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--a);padding-top:5px}
+dd{margin:0;font-style:italic}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:5px;vertical-align:-2px;border:1px solid rgba(128,128,128,.5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:26px 0}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--ln);padding:22px 20px;transition:transform .3s}
+.card:hover{transform:translateY(-4px)}
+.card::before{content:"";display:block;height:4px;margin:-22px -20px 16px;background:linear-gradient(90deg,var(--ca),var(--cb))}
+.card small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.card b{display:block;font:italic 400 26px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--a);margin:6px 0}
+.card span{display:block;font-size:13px;line-height:1.6;color:var(--mut)}
+ul{padding-left:20px;margin:0 0 18px}li{margin-bottom:6px}li::marker{color:var(--a)}
+h3{font:italic 400 24px 'Cormorant Garamond',Georgia,serif;color:var(--ink);margin:30px 0 8px}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:46px;padding-top:20px;border-top:1px solid var(--ln)}
+.pn a{font:italic 400 20px 'Cormorant Garamond',Georgia,serif;color:var(--a);text-decoration:none}
+footer{text-align:center;padding:30px 20px 50px;font:italic 400 18px 'Cormorant Garamond',Georgia,serif;color:var(--mut)}
+@media(max-width:560px){.br{display:none}dl div{grid-template-columns:1fr;gap:2px}}
+.bf{margin:12px 0}.bf small{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
+.btn{display:inline-block;margin:0 10px 10px 0;padding:10px 20px;border:1px solid var(--a);color:var(--a);text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:background .25s}
+.btn:hover{background:color-mix(in srgb,var(--a) 14%,transparent)}.soon{font-style:italic;color:var(--mut)}
+.buy{margin-top:40px;padding:22px 24px;border:1px solid var(--ln);background:var(--card)}.buy h2{margin:0 0 10px}
+</style>
+</head>
+<body>
+<header><a class="br" id="br" href="#accueil"></a><nav id="nav"></nav><button id="th" aria-label="Changer de thème">◐</button></header>
+<main id="m"></main>
+<footer id="ft"></footer>
+<script>
+var R=['ete','desert','oasis','printemps'],D={},B={accueil:'',integrale:'',acheter:''};
+R.forEach(function(r,i){B[r]='t'+(i+1)});
+function J(f){return fetch('/data/'+f+'.json?v='+Math.floor(Date.now()/60000)).then(function(r){return r.json()}).catch(function(){return {}})}
+function E(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function I(s){return E(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/(^|[\s(])_([^_]+?)_(?=[\s.,;:!?)]|$)/g,'$1<i>$2</i>').replace(/\[(.+?)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
+function md(s){var o='',ul=0,f=1;String(s||'').split(/\r?\n/).forEach(function(l){var m;
+ if(m=l.match(/^\s*[-*+]\s+(.*)/)){if(!ul){o+='<ul>';ul=1}o+='<li>'+I(m[1])+'</li>';return}
+ if(ul){o+='</ul>';ul=0}
+ if(m=l.match(/^(#{1,6})\s+(.*)/)){var n=m[1].length<3?'h2':'h3';o+='<'+n+'>'+I(m[2])+'</'+n+'>'}
+ else if(m=l.match(/^>\s?(.*)/))o+='<q>'+I(m[1])+'</q>';
+ else if(l.trim()){o+='<p'+(f?' class="lead"':'')+'>'+I(l)+'</p>';f=0}});
+ return o+(ul?'</ul>':'')}
+function btn(k){var A=D.achats,L=(A.liens||[]).filter(function(l){return l.livre===k&&l.actif!==false&&l.url});
+ if(!L.length)return '<p class="soon">'+E(A.bientot)+'</p>';
+ return ['numerique','physique'].map(function(f){var x=L.filter(function(l){return l.format===f});
+  return x.length?'<div class="bf"><small>'+E(A['label_'+f])+'</small>'+x.map(function(a){return '<a class="btn" href="'+E(a.url)+'" target="_blank" rel="noopener">'+E(a.boutique||'Acheter')+' ↗</a>'}).join('')+'</div>':''}).join('')}
+function blk(k){return '<div class="buy"><h2>'+E(D.achats.titre_bloc)+'</h2>'+btn(k)+'</div>'}
+function pn(a,b){return '<div class="pn"><a href="#'+a[0]+'">← '+E(a[1])+'</a><a href="#'+b[0]+'">'+E(b[1])+' →</a></div>'}
+function render(){
+ var S=D.site,H=D.home,T=D.tomes,N=D.integrale,A=D.achats;
+ document.getElementById('br').textContent=S.brand||'';
+ document.getElementById('nav').innerHTML=[['accueil',S.nav_accueil]].concat(R.map(function(r,i){return [r,T[i].nav]}),[['integrale',S.nav_integrale],['acheter',S.nav_acheter]]).map(function(x){return '<a href="#'+x[0]+'">'+E(x[1])+'</a>'}).join('');
+ document.getElementById('ft').innerHTML=E(S.footer)+'<br>'+E(S.signature);
+ var h='<section class="v" data-v="accueil"><p class="eb">'+E(H.eyebrow)+'</p><h1>'+E(H.title)+'</h1><p class="sub">'+E(H.subtitle)+'</p><div class="bar"></div><q>'+E(H.quote)+'</q><p class="lead">'+E(H.intro1)+'</p><p>'+E(H.intro2)+'</p><h2>'+E(H.map_titre)+'</h2><p>'+E(H.map_texte)+'</p><div class="grid">'+R.map(function(r,i){var t=T[i];return '<a class="card" href="#'+r+'" style="--ca:'+E(t.couleur1)+';--cb:'+E(t.couleur2)+'"><small>'+E(t.num)+'</small><b>'+E(t.title)+'</b><span>'+E(t.periode)+'<br>'+E(t.traverse)+'</span></a>'}).join('')+'</div><p style="text-align:center"><a href="#integrale" style="color:var(--a)">'+E(H.cta)+'</a></p></section>';
+ R.forEach(function(r,i){var t=T[i],p=i?[R[i-1],T[i-1].title]:['accueil',S.retour_accueil||S.nav_accueil],n=i<3?[R[i+1],T[i+1].title]:['integrale',N.title];
+  h+='<section class="v" data-v="'+r+'"><p class="eb">'+E(t.num)+'</p><h1>'+E(t.title)+'</h1><p class="sub">'+E(t.periode)+' · '+E(t.traverse)+'</p><div class="bar"></div><p class="lead">'+E(t.lead)+'</p><dl><div><dt>Tonalité</dt><dd>'+E(t.tonalite)+'</dd></div><div><dt>'+E(t.couleur_label)+'</dt><dd><span class="dots"><i style="background:'+E(t.couleur1)+'"></i><i style="background:'+E(t.couleur2)+'"></i></span>'+E(t.couleur_texte)+'</dd></div><div><dt>Références musicales</dt><dd>'+E(t.musique)+'</dd></div></dl>'+blk(r)+pn(p,n)+'</section>'});
+ h+='<section class="v" data-v="integrale"><p class="eb">'+E(N.eyebrow)+'</p><h1>'+E(N.title)+'</h1><div class="bar"></div>'+md(N.corps)+blk('integrale')+pn(['printemps',T[3].title],['acheter',S.nav_acheter])+'</section>';
+ h+='<section class="v" data-v="acheter"><h1>'+E(A.titre)+'</h1><div class="bar"></div><p class="lead">'+E(A.intro)+'</p>'+R.map(function(r,i){return '<h3>'+E(T[i].title)+'</h3>'+btn(r)}).join('')+'<h3>'+E(N.title)+'</h3>'+btn('integrale')+pn(['integrale',N.title],['accueil',S.retour_accueil||S.nav_accueil])+'</section>';
+ document.getElementById('m').innerHTML=h}
+function go(){var h=(location.hash||'#accueil').slice(1);if(!(h in B))h='accueil';
+ document.body.className=B[h];
+ document.querySelectorAll('.v').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-v')===h)});
+ document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+h)});
+ window.scrollTo(0,0)}
+addEventListener('hashchange',go);
+document.getElementById('th').onclick=function(){var r=document.documentElement,c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.setAttribute('data-theme',c==='dark'?'light':'dark')};
+Promise.all(['site','home','integrale','achats','tome1','tome2','tome3','tome4'].map(J)).then(function(a){D={site:a[0],home:a[1],integrale:a[2],achats:a[3],tomes:[a[4],a[5],a[6],a[7]]};render();go()});
+</script>
+</body>
+</html>
