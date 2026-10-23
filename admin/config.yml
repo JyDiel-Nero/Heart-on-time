@@ -1,8 +1,8 @@
 backend:
   name: github
-  repo: JyDiel-Nero/coeur-assaisonne
+  repo: JyDiel-Nero/Heart-on-time
   branch: main
-  base_url: https://REMPLACER-PAR-VOTRE-DOMAINE
+  base_url: https://books.jydielintime.com/
   auth_endpoint: /api/auth
 media_folder: images/uploads
 public_folder: /images/uploads
