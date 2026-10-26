@@ -5,5 +5,15 @@
   "nav_acheter": "Acheter",
   "footer": "La prochaine saison commence maintenant.",
   "signature": "J.Y.D. · JyDiel In-Time",
-  "retour_accueil": "Le Cadran"
+  "retour_accueil": "Le Cadran",
+  "sections": {
+    "accueil": true,
+    "ete": true,
+    "desert": true,
+    "oasis": true,
+    "printemps": true,
+    "integrale": true,
+    "kairos": true,
+    "acheter": true
+  }
 }

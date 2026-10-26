@@ -82,21 +82,17 @@ export async function onRequest(context) {
 </p>
 <script>
 (function(){
-  var token = ${JSON.stringify(token)};
-  var msg   = JSON.stringify({
-    token: token,
-    provider: 'github'
-  });
-  /* Decap CMS listens for this message */
-  function send(){
-    if(window.opener){
-      window.opener.postMessage('authorization:github:success:' + msg, '*');
-      setTimeout(function(){ window.close(); }, 500);
-    } else {
-      document.body.innerHTML = '<p style="font-family:sans-serif;color:#888;text-align:center;margin-top:40px">Connecté. Vous pouvez fermer cette fenêtre.</p>';
-    }
+  var msg = 'authorization:github:success:' + JSON.stringify({ token: ${JSON.stringify(token)}, provider: 'github' });
+  if(!window.opener){
+    document.body.innerHTML = '<p style="font-family:sans-serif;color:#888;text-align:center;margin-top:40px">Connecté. Vous pouvez fermer cette fenêtre.</p>';
+    return;
   }
-  send();
+  function receive(e){
+    window.removeEventListener('message', receive, false);
+    window.opener.postMessage(msg, e.origin);
+  }
+  window.addEventListener('message', receive, false);
+  window.opener.postMessage('authorizing:github', '*');
 })();
 </script>
 </body>

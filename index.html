@@ -67,6 +67,7 @@ footer{text-align:center;padding:30px 20px 50px;font:italic 400 18px 'Cormorant 
 .btn{display:inline-block;margin:0 10px 10px 0;padding:10px 20px;border:1px solid var(--a);color:var(--a);text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:background .25s}
 .btn:hover{background:color-mix(in srgb,var(--a) 14%,transparent)}.soon{font-style:italic;color:var(--mut)}
 .buy{margin-top:40px;padding:22px 24px;border:1px solid var(--ln);background:var(--card)}.buy h2{margin:0 0 10px}
+.cv{display:block;max-width:100%;height:auto;margin:0 0 24px;border:1px solid var(--ln)}
 </style>
 </head>
 <body>
@@ -74,8 +75,7 @@ footer{text-align:center;padding:30px 20px 50px;font:italic 400 18px 'Cormorant 
 <main id="m"></main>
 <footer id="ft"></footer>
 <script>
-var R=['ete','desert','oasis','printemps'],D={},B={accueil:'',integrale:'',acheter:''};
-R.forEach(function(r,i){B[r]='t'+(i+1)});
+var R=['ete','desert','oasis','printemps'],D={},B={},O=[];
 function J(f){return fetch('/data/'+f+'.json?v='+Math.floor(Date.now()/60000)).then(function(r){return r.json()}).catch(function(){return {}})}
 function E(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function I(s){return E(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/(^|[\s(])_([^_]+?)_(?=[\s.,;:!?)]|$)/g,'$1<i>$2</i>').replace(/\[(.+?)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
@@ -86,31 +86,45 @@ function md(s){var o='',ul=0,f=1;String(s||'').split(/\r?\n/).forEach(function(l
  else if(m=l.match(/^>\s?(.*)/))o+='<q>'+I(m[1])+'</q>';
  else if(l.trim()){o+='<p'+(f?' class="lead"':'')+'>'+I(l)+'</p>';f=0}});
  return o+(ul?'</ul>':'')}
-function btn(k){var A=D.achats,L=(A.liens||[]).filter(function(l){return l.livre===k&&l.actif!==false&&l.url});
- if(!L.length)return '<p class="soon">'+E(A.bientot)+'</p>';
+function bl(L){L=(L||[]).filter(function(l){return l.actif!==false&&l.url});
+ if(!L.length)return '<p class="soon">'+E(D.achats.bientot)+'</p>';
  return ['numerique','physique'].map(function(f){var x=L.filter(function(l){return l.format===f});
-  return x.length?'<div class="bf"><small>'+E(A['label_'+f])+'</small>'+x.map(function(a){return '<a class="btn" href="'+E(a.url)+'" target="_blank" rel="noopener">'+E(a.boutique||'Acheter')+' ↗</a>'}).join('')+'</div>':''}).join('')}
-function blk(k){return '<div class="buy"><h2>'+E(D.achats.titre_bloc)+'</h2>'+btn(k)+'</div>'}
-function pn(a,b){return '<div class="pn"><a href="#'+a[0]+'">← '+E(a[1])+'</a><a href="#'+b[0]+'">'+E(b[1])+' →</a></div>'}
+  return x.length?'<div class="bf"><small>'+E(D.achats['label_'+f])+'</small>'+x.map(function(a){return '<a class="btn" href="'+E(a.url)+'" target="_blank" rel="noopener">'+E(a.boutique||'Acheter')+' ↗</a>'}).join('')+'</div>':''}).join('')}
+function btn(k){return bl((D.achats.liens||[]).filter(function(l){return l.livre===k}))}
+function blk(h){return '<div class="buy"><h2>'+E(D.achats.titre_bloc)+'</h2>'+h+'</div>'}
+function pn(a,b){return '<div class="pn">'+(a?'<a href="#'+a[0]+'">← '+E(a[1])+'</a>':'<span></span>')+(b?'<a href="#'+b[0]+'">'+E(b[1])+' →</a>':'<span></span>')+'</div>'}
+function sl(s){return String(s||'').replace(/[^a-z0-9-]/gi,'')}
 function render(){
- var S=D.site,H=D.home,T=D.tomes,N=D.integrale,A=D.achats;
+ var S=D.site,H=D.home,T=D.tomes,N=D.integrale,A=D.achats,K=D.kairos,sc=S.sections||{};
+ function vis(k){return sc[k]!==false}
+ var KR=(K.recueils||[]).filter(function(m){return m.publie!==false&&sl(m.slug)});
+ var LB={accueil:S.retour_accueil||S.nav_accueil,integrale:N.title,kairos:K.titre,acheter:A.titre},NL={accueil:S.nav_accueil,integrale:S.nav_integrale,kairos:K.titre,acheter:S.nav_acheter};
+ R.forEach(function(r,i){LB[r]=T[i].title;NL[r]=T[i].nav});
+ O=['accueil'].concat(R,['integrale','kairos','acheter']).filter(vis);
+ B={};O.forEach(function(k){var i=R.indexOf(k);B[k]=i<0?'':'t'+(i+1)});
+ function pg(k){var i=O.indexOf(k),n=O[(i+1)%O.length];return pn(i>0?[O[i-1],LB[O[i-1]]]:null,O.length>1?[n,LB[n]]:null)}
  document.getElementById('br').textContent=S.brand||'';
- document.getElementById('nav').innerHTML=[['accueil',S.nav_accueil]].concat(R.map(function(r,i){return [r,T[i].nav]}),[['integrale',S.nav_integrale],['acheter',S.nav_acheter]]).map(function(x){return '<a href="#'+x[0]+'">'+E(x[1])+'</a>'}).join('');
+ document.getElementById('nav').innerHTML=O.map(function(k){return '<a href="#'+k+'">'+E(NL[k])+'</a>'}).join('');
  document.getElementById('ft').innerHTML=E(S.footer)+'<br>'+E(S.signature);
- var h='<section class="v" data-v="accueil"><p class="eb">'+E(H.eyebrow)+'</p><h1>'+E(H.title)+'</h1><p class="sub">'+E(H.subtitle)+'</p><div class="bar"></div><q>'+E(H.quote)+'</q><p class="lead">'+E(H.intro1)+'</p><p>'+E(H.intro2)+'</p><h2>'+E(H.map_titre)+'</h2><p>'+E(H.map_texte)+'</p><div class="grid">'+R.map(function(r,i){var t=T[i];return '<a class="card" href="#'+r+'" style="--ca:'+E(t.couleur1)+';--cb:'+E(t.couleur2)+'"><small>'+E(t.num)+'</small><b>'+E(t.title)+'</b><span>'+E(t.periode)+'<br>'+E(t.traverse)+'</span></a>'}).join('')+'</div><p style="text-align:center"><a href="#integrale" style="color:var(--a)">'+E(H.cta)+'</a></p></section>';
- R.forEach(function(r,i){var t=T[i],p=i?[R[i-1],T[i-1].title]:['accueil',S.retour_accueil||S.nav_accueil],n=i<3?[R[i+1],T[i+1].title]:['integrale',N.title];
-  h+='<section class="v" data-v="'+r+'"><p class="eb">'+E(t.num)+'</p><h1>'+E(t.title)+'</h1><p class="sub">'+E(t.periode)+' · '+E(t.traverse)+'</p><div class="bar"></div><p class="lead">'+E(t.lead)+'</p><dl><div><dt>Tonalité</dt><dd>'+E(t.tonalite)+'</dd></div><div><dt>'+E(t.couleur_label)+'</dt><dd><span class="dots"><i style="background:'+E(t.couleur1)+'"></i><i style="background:'+E(t.couleur2)+'"></i></span>'+E(t.couleur_texte)+'</dd></div><div><dt>Références musicales</dt><dd>'+E(t.musique)+'</dd></div></dl>'+blk(r)+pn(p,n)+'</section>'});
- h+='<section class="v" data-v="integrale"><p class="eb">'+E(N.eyebrow)+'</p><h1>'+E(N.title)+'</h1><div class="bar"></div>'+md(N.corps)+blk('integrale')+pn(['printemps',T[3].title],['acheter',S.nav_acheter])+'</section>';
- h+='<section class="v" data-v="acheter"><h1>'+E(A.titre)+'</h1><div class="bar"></div><p class="lead">'+E(A.intro)+'</p>'+R.map(function(r,i){return '<h3>'+E(T[i].title)+'</h3>'+btn(r)}).join('')+'<h3>'+E(N.title)+'</h3>'+btn('integrale')+pn(['integrale',N.title],['accueil',S.retour_accueil||S.nav_accueil])+'</section>';
+ var h='';
+ if(vis('accueil'))h+='<section class="v" data-v="accueil"><p class="eb">'+E(H.eyebrow)+'</p><h1>'+E(H.title)+'</h1><p class="sub">'+E(H.subtitle)+'</p><div class="bar"></div><q>'+E(H.quote)+'</q><p class="lead">'+E(H.intro1)+'</p><p>'+E(H.intro2)+'</p><h2>'+E(H.map_titre)+'</h2><p>'+E(H.map_texte)+'</p><div class="grid">'+R.map(function(r,i){var t=T[i];return vis(r)?'<a class="card" href="#'+r+'" style="--ca:'+E(t.couleur1)+';--cb:'+E(t.couleur2)+'"><small>'+E(t.num)+'</small><b>'+E(t.title)+'</b><span>'+E(t.periode)+'<br>'+E(t.traverse)+'</span></a>':''}).join('')+'</div>'+(vis('integrale')?'<p style="text-align:center"><a href="#integrale" style="color:var(--a)">'+E(H.cta)+'</a></p>':'')+'</section>';
+ R.forEach(function(r,i){if(!vis(r))return;var t=T[i];
+  h+='<section class="v" data-v="'+r+'"><p class="eb">'+E(t.num)+'</p><h1>'+E(t.title)+'</h1><p class="sub">'+E(t.periode)+' · '+E(t.traverse)+'</p><div class="bar"></div><p class="lead">'+E(t.lead)+'</p><dl><div><dt>Tonalité</dt><dd>'+E(t.tonalite)+'</dd></div><div><dt>'+E(t.couleur_label)+'</dt><dd><span class="dots"><i style="background:'+E(t.couleur1)+'"></i><i style="background:'+E(t.couleur2)+'"></i></span>'+E(t.couleur_texte)+'</dd></div><div><dt>Références musicales</dt><dd>'+E(t.musique)+'</dd></div></dl>'+blk(btn(r))+pg(r)+'</section>'});
+ if(vis('integrale'))h+='<section class="v" data-v="integrale"><p class="eb">'+E(N.eyebrow)+'</p><h1>'+E(N.title)+'</h1><div class="bar"></div>'+md(N.corps)+blk(btn('integrale'))+pg('integrale')+'</section>';
+ if(vis('kairos')){
+  h+='<section class="v" data-v="kairos"><h1>'+E(K.titre)+'</h1><div class="bar"></div><p class="lead">'+E(K.intro)+'</p>'+(KR.length?'<div class="grid">'+KR.map(function(m){return '<a class="card" href="#kairos-'+sl(m.slug)+'" style="--ca:var(--a);--cb:var(--b)"><small>'+E(m.date)+'</small><b>'+E(m.titre)+'</b><span>'+E(m.resume)+'</span></a>'}).join('')+'</div>':'<p class="soon">'+E(K.vide)+'</p>')+pg('kairos')+'</section>';
+  KR.forEach(function(m){var s=sl(m.slug);B['kairos-'+s]='';
+   h+='<section class="v" data-v="kairos-'+s+'"><p class="eb">'+E(m.date||K.titre)+'</p><h1>'+E(m.titre)+'</h1>'+(m.resume?'<p class="sub">'+E(m.resume)+'</p>':'')+'<div class="bar"></div>'+(m.image?'<img class="cv" alt="" src="'+E(m.image)+'">':'')+md(m.corps)+((m.liens||[]).length?blk(bl(m.liens)):'')+pn(['kairos',K.titre],null)+'</section>'})}
+ if(vis('acheter'))h+='<section class="v" data-v="acheter"><h1>'+E(A.titre)+'</h1><div class="bar"></div><p class="lead">'+E(A.intro)+'</p>'+R.map(function(r,i){return vis(r)?'<h3>'+E(T[i].title)+'</h3>'+btn(r):''}).join('')+(vis('integrale')?'<h3>'+E(N.title)+'</h3>'+btn('integrale'):'')+pg('acheter')+'</section>';
  document.getElementById('m').innerHTML=h}
-function go(){var h=(location.hash||'#accueil').slice(1);if(!(h in B))h='accueil';
- document.body.className=B[h];
+function go(){var h=(location.hash||'#accueil').slice(1);if(!(h in B))h=O[0]||'';
+ document.body.className=B[h]||'';
  document.querySelectorAll('.v').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-v')===h)});
  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+h)});
  window.scrollTo(0,0)}
 addEventListener('hashchange',go);
 document.getElementById('th').onclick=function(){var r=document.documentElement,c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.setAttribute('data-theme',c==='dark'?'light':'dark')};
-Promise.all(['site','home','integrale','achats','tome1','tome2','tome3','tome4'].map(J)).then(function(a){D={site:a[0],home:a[1],integrale:a[2],achats:a[3],tomes:[a[4],a[5],a[6],a[7]]};render();go()});
+Promise.all(['site','home','integrale','achats','tome1','tome2','tome3','tome4','kairos'].map(J)).then(function(a){D={site:a[0],home:a[1],integrale:a[2],achats:a[3],tomes:[a[4],a[5],a[6],a[7]],kairos:a[8]};render();go()});
 </script>
 </body>
 </html>

@@ -1,8 +1,8 @@
 backend:
   name: github
-  repo: JyDiel-Nero/Heart-on-time
+  repo: JyDiel-Nero/coeur-assaisonne
   branch: main
-  base_url: https://books.jydielintime.com/
+  base_url: https://books.jydielintime.com
   auth_endpoint: /api/auth
 media_folder: images/uploads
 public_folder: /images/uploads
@@ -22,6 +22,18 @@ collections:
           - {name: retour_accueil, label: "Lien « retour » vers l’accueil (bas de page)", widget: string}
           - {name: footer, label: "Pied de page : phrase", widget: string}
           - {name: signature, label: "Pied de page : signature", widget: string}
+          - name: sections
+            label: "Sections visibles (décocher pour masquer)"
+            widget: object
+            fields:
+              - {name: accueil, label: "Le Cadran (accueil)", widget: boolean, default: true}
+              - {name: ete, label: "Tome 1", widget: boolean, default: true}
+              - {name: desert, label: "Tome 2", widget: boolean, default: true}
+              - {name: oasis, label: "Tome 3", widget: boolean, default: true}
+              - {name: printemps, label: "Tome 4", widget: boolean, default: true}
+              - {name: integrale, label: "L’Intégrale", widget: boolean, default: true}
+              - {name: kairos, label: "Kaïros", widget: boolean, default: true}
+              - {name: acheter, label: "Acheter", widget: boolean, default: true}
       - name: home
         label: "Accueil (Le Cadran)"
         file: data/home.json
@@ -64,6 +76,40 @@ collections:
       - {name: tome2, label: "Tome 2 — ocre et terra cotta", file: data/tome2.json, fields: *tome}
       - {name: tome3, label: "Tome 3 — bleu nuit et argent", file: data/tome3.json, fields: *tome}
       - {name: tome4, label: "Tome 4 — vert tendre et rose", file: data/tome4.json, fields: *tome}
+  - name: kairos
+    label: "Kaïros (mini-recueils)"
+    files:
+      - name: kairos
+        label: "Section Kaïros"
+        file: data/kairos.json
+        fields:
+          - {name: titre, label: "Titre de la section", widget: string}
+          - {name: intro, label: "Texte d’introduction", widget: text}
+          - {name: vide, label: "Message si aucun mini-recueil", widget: string}
+          - name: recueils
+            label: "Mini-recueils"
+            widget: list
+            add_to_top: true
+            summary: "{{fields.titre}} · {{fields.date}}"
+            fields:
+              - {name: slug, label: "Identifiant (adresse : #kairos-identifiant)", widget: string, pattern: ["^[a-z0-9-]+$", "Minuscules, chiffres et tirets uniquement"]}
+              - {name: titre, label: "Titre", widget: string}
+              - {name: date, label: "Date (texte libre)", widget: string, required: false}
+              - {name: resume, label: "Résumé (une ou deux phrases)", widget: text, required: false}
+              - {name: image, label: "Couverture", widget: image, required: false}
+              - {name: corps, label: "Contenu", widget: markdown, required: false}
+              - name: liens
+                label: "Liens d’achat de ce mini-recueil"
+                widget: list
+                required: false
+                summary: "{{fields.format}} · {{fields.boutique}}"
+                fields:
+                  - {name: format, label: "Format", widget: select, options: [{label: "Livre numérique", value: numerique}, {label: "Livre physique", value: physique}]}
+                  - {name: boutique, label: "Nom de la boutique (texte du bouton)", widget: string}
+                  - {name: url, label: "Lien (https://…)", widget: string}
+                  - {name: actif, label: "Afficher ce lien", widget: boolean, default: true}
+              - {name: publie, label: "Afficher ce mini-recueil", widget: boolean, default: true}
+
   - name: achats
     label: "Acheter les livres"
     files:

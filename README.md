@@ -23,3 +23,15 @@
 
 ## Limites
 Les palettes de couleurs de chaque tome sont dans le CSS d’`index.html`. Le CMS modifie les textes, pas les palettes (hors les deux pastilles de couleur par tome).
+
+## Masquer une section
+`/admin` → Textes des pages → Marque, menu, pied de page → « Sections visibles » : décocher une section la retire du menu, de la navigation et de la page Acheter. Ses textes restent dans le CMS.
+
+## Kaïros (mini-recueils hors Intégrale)
+`/admin` → Kaïros → Mini-recueils → Ajouter. L’identifiant (minuscules, chiffres, tirets) devient l’adresse `#kairos-identifiant`. Chaque mini-recueil a sa page, sa couverture, son contenu et ses propres liens d’achat. Décocher « Afficher ce mini-recueil » le masque sans le supprimer.
+
+## Dépannage : la connexion au CMS échoue
+- La fenêtre s’ouvre sur « remplacer-par-votre-domaine » : `base_url` n’est pas remplacé dans `admin/config.yml` (il doit valoir exactement `https://books.jydielintime.com`, sans « / » final).
+- Erreur « redirect_uri » côté GitHub : l’URL de callback de l’OAuth App doit être exactement `https://books.jydielintime.com/api/auth`.
+- Page « OAUTH_CLIENT_ID not set » : ajouter les deux variables dans Cloudflare Pages, puis **redéployer** (elles ne s’appliquent qu’aux nouveaux déploiements).
+- Connexion réussie mais « repository not found » : vérifier `repo:` dans `admin/config.yml` (nom exact du repo GitHub).
