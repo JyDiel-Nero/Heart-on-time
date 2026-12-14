@@ -4,6 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cœur assaisonné — JyDiel In-Time</title>
+<meta name="description" content="Cœur assaisonné — Recueil poétique · Balade spirituelle à travers les saisons. Par J.Y.D. — JyDiel In-Time.">
+<meta name="author" content="NAM JyDiel">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://books.jydielintime.com/">
+<meta name="theme-color" content="#C9A96E">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JyDiel In-Time">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Cœur assaisonné — JyDiel In-Time">
+<meta property="og:description" content="Recueil poétique · Balade spirituelle à travers les saisons. Par J.Y.D.">
+<meta property="og:url" content="https://books.jydielintime.com/">
+<meta property="og:image" content="https://jydielintime.com/images/clock.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cœur assaisonné — JyDiel In-Time">
+<meta name="twitter:description" content="Recueil poétique · Balade spirituelle à travers les saisons. Par J.Y.D.">
+<meta name="twitter:image" content="https://jydielintime.com/images/clock.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Merriweather:wght@300;400&display=swap" rel="stylesheet">
 <style>
@@ -67,15 +85,19 @@ footer{text-align:center;padding:30px 20px 50px;font:italic 400 18px 'Cormorant 
 .btn{display:inline-block;margin:0 10px 10px 0;padding:10px 20px;border:1px solid var(--a);color:var(--a);text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:background .25s}
 .btn:hover{background:color-mix(in srgb,var(--a) 14%,transparent)}.soon{font-style:italic;color:var(--mut)}
 .buy{margin-top:40px;padding:22px 24px;border:1px solid var(--ln);background:var(--card)}.buy h2{margin:0 0 10px}
+.rs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin:0 0 18px;font:400 10.5px/1.6 Merriweather,Georgia,serif;letter-spacing:.15em;text-transform:uppercase}
+.rs a{color:var(--mut);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.rs a:hover,.rs a[aria-current]{color:var(--a);border-color:var(--a)}
+.blg{text-align:center;margin:10px 0 0}.blg a{color:var(--a)}
 .cv{display:block;max-width:100%;height:auto;margin:0 0 24px;border:1px solid var(--ln)}
 </style>
 </head>
 <body>
 <header><a class="br" id="br" href="#accueil"></a><nav id="nav"></nav><button id="th" aria-label="Changer de thème">◐</button></header>
 <main id="m"></main>
-<footer id="ft"></footer>
+<footer><div class="rs" id="rs" role="navigation" aria-label="Les sites JyDiel In-Time"><a href="https://jydielintime.com">Blog</a><span aria-hidden="true">·</span><a href="https://books.jydielintime.com/" aria-current="page">Livres</a><span aria-hidden="true">·</span><a href="https://links.jydielintime.com" target="_blank" rel="noopener">Liens</a></div><div id="ft"></div></footer>
 <script>
-var R=['ete','desert','oasis','printemps'],D={},B={},O=[];
+var R=['ete','desert','oasis','printemps'],D={},B={},O=[],LT=null;
 function J(f){return fetch('/data/'+f+'.json?v='+Math.floor(Date.now()/60000)).then(function(r){return r.json()}).catch(function(){return {}})}
 function E(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function I(s){return E(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/(^|[\s(])_([^_]+?)_(?=[\s.,;:!?)]|$)/g,'$1<i>$2</i>').replace(/\[(.+?)\]\((https?:[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
@@ -100,14 +122,16 @@ function render(){
  var KR=(K.recueils||[]).filter(function(m){return m.publie!==false&&sl(m.slug)});
  var LB={accueil:S.retour_accueil||S.nav_accueil,integrale:N.title,kairos:K.titre,acheter:A.titre},NL={accueil:S.nav_accueil,integrale:S.nav_integrale,kairos:K.titre,acheter:S.nav_acheter};
  R.forEach(function(r,i){LB[r]=T[i].title;NL[r]=T[i].nav});
+ LT=LB;KR.forEach(function(m){LT['kairos-'+sl(m.slug)]=m.titre});
  O=['accueil'].concat(R,['integrale','kairos','acheter']).filter(vis);
  B={};O.forEach(function(k){var i=R.indexOf(k);B[k]=i<0?'':'t'+(i+1)});
  function pg(k){var i=O.indexOf(k),n=O[(i+1)%O.length];return pn(i>0?[O[i-1],LB[O[i-1]]]:null,O.length>1?[n,LB[n]]:null)}
  document.getElementById('br').textContent=S.brand||'';
  document.getElementById('nav').innerHTML=O.map(function(k){return '<a href="#'+k+'">'+E(NL[k])+'</a>'}).join('');
  document.getElementById('ft').innerHTML=E(S.footer)+'<br>'+E(S.signature);
+ var rs=document.getElementById('rs').getElementsByTagName('a');if(S.reseau_blog)rs[0].textContent=S.reseau_blog;if(S.reseau_livres)rs[1].textContent=S.reseau_livres;if(S.reseau_liens)rs[2].textContent=S.reseau_liens;
  var h='';
- if(vis('accueil'))h+='<section class="v" data-v="accueil"><p class="eb">'+E(H.eyebrow)+'</p><h1>'+E(H.title)+'</h1><p class="sub">'+E(H.subtitle)+'</p><div class="bar"></div><q>'+E(H.quote)+'</q><p class="lead">'+E(H.intro1)+'</p><p>'+E(H.intro2)+'</p><h2>'+E(H.map_titre)+'</h2><p>'+E(H.map_texte)+'</p><div class="grid">'+R.map(function(r,i){var t=T[i];return vis(r)?'<a class="card" href="#'+r+'" style="--ca:'+E(t.couleur1)+';--cb:'+E(t.couleur2)+'"><small>'+E(t.num)+'</small><b>'+E(t.title)+'</b><span>'+E(t.periode)+'<br>'+E(t.traverse)+'</span></a>':''}).join('')+'</div>'+(vis('integrale')?'<p style="text-align:center"><a href="#integrale" style="color:var(--a)">'+E(H.cta)+'</a></p>':'')+'</section>';
+ if(vis('accueil'))h+='<section class="v" data-v="accueil"><p class="eb">'+E(H.eyebrow)+'</p><h1>'+E(H.title)+'</h1><p class="sub">'+E(H.subtitle)+'</p><div class="bar"></div><q>'+E(H.quote)+'</q><p class="lead">'+E(H.intro1)+'</p><p>'+E(H.intro2)+'</p><h2>'+E(H.map_titre)+'</h2><p>'+E(H.map_texte)+'</p><div class="grid">'+R.map(function(r,i){var t=T[i];return vis(r)?'<a class="card" href="#'+r+'" style="--ca:'+E(t.couleur1)+';--cb:'+E(t.couleur2)+'"><small>'+E(t.num)+'</small><b>'+E(t.title)+'</b><span>'+E(t.periode)+'<br>'+E(t.traverse)+'</span></a>':''}).join('')+'</div>'+(vis('integrale')?'<p style="text-align:center"><a href="#integrale" style="color:var(--a)">'+E(H.cta)+'</a></p>':'')+(H.lien_blog?'<p class="blg"><a href="https://jydielintime.com">'+E(H.lien_blog)+'</a></p>':'')+'</section>';
  R.forEach(function(r,i){if(!vis(r))return;var t=T[i];
   h+='<section class="v" data-v="'+r+'"><p class="eb">'+E(t.num)+'</p><h1>'+E(t.title)+'</h1><p class="sub">'+E(t.periode)+' · '+E(t.traverse)+'</p><div class="bar"></div><p class="lead">'+E(t.lead)+'</p><dl><div><dt>Tonalité</dt><dd>'+E(t.tonalite)+'</dd></div><div><dt>'+E(t.couleur_label)+'</dt><dd><span class="dots"><i style="background:'+E(t.couleur1)+'"></i><i style="background:'+E(t.couleur2)+'"></i></span>'+E(t.couleur_texte)+'</dd></div><div><dt>Références musicales</dt><dd>'+E(t.musique)+'</dd></div></dl>'+blk(btn(r))+pg(r)+'</section>'});
  if(vis('integrale'))h+='<section class="v" data-v="integrale"><p class="eb">'+E(N.eyebrow)+'</p><h1>'+E(N.title)+'</h1><div class="bar"></div>'+md(N.corps)+blk(btn('integrale'))+pg('integrale')+'</section>';
@@ -119,6 +143,7 @@ function render(){
  document.getElementById('m').innerHTML=h}
 function go(){var h=(location.hash||'#accueil').slice(1);if(!(h in B))h=O[0]||'';
  document.body.className=B[h]||'';
+ var tt=(h&&h!=='accueil'&&LT&&LT[h])?String(LT[h]).replace(/<[^>]*>/g,'')+' — ':'';document.title=tt+((D.home&&D.home.title)||'Cœur assaisonné')+' — JyDiel In-Time';
  document.querySelectorAll('.v').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-v')===h)});
  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+h)});
  window.scrollTo(0,0)}

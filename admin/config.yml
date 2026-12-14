@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: JyDiel-Nero/coeur-assaisonne
+  repo: JyDiel-Nero/Heart-on-time
   branch: main
   base_url: https://books.jydielintime.com
   auth_endpoint: /api/auth
@@ -22,6 +22,9 @@ collections:
           - {name: retour_accueil, label: "Lien « retour » vers l’accueil (bas de page)", widget: string}
           - {name: footer, label: "Pied de page : phrase", widget: string}
           - {name: signature, label: "Pied de page : signature", widget: string}
+          - {name: reseau_blog, label: "Pied de page, liens entre les sites : libellé Blog", widget: string, required: false, default: "Blog"}
+          - {name: reseau_livres, label: "Pied de page, liens entre les sites : libellé Livres", widget: string, required: false, default: "Livres"}
+          - {name: reseau_liens, label: "Pied de page, liens entre les sites : libellé Liens", widget: string, required: false, default: "Liens"}
           - name: sections
             label: "Sections visibles (décocher pour masquer)"
             widget: object
@@ -47,6 +50,7 @@ collections:
           - {name: map_titre, label: "Titre de la MAP des saisons", widget: string}
           - {name: map_texte, label: "Texte de la MAP des saisons", widget: text}
           - {name: cta, label: "Lien vers l’Intégrale", widget: string}
+          - {name: lien_blog, label: "Lien vers le blog (vide = masqué)", widget: string, required: false}
       - name: integrale
         label: "L’Intégrale"
         file: data/integrale.json
