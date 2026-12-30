@@ -51,7 +51,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.85 Merriweat
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:14px;padding:10px 18px}
 .br{font:italic 400 20px 'Cormorant Garamond',Georgia,serif;color:var(--a);text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none;margin:0 clamp(8px,3vw,64px)}
+@media(min-width:1000px){nav{justify-content:space-evenly}}
 nav a{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-decoration:none;padding:6px 10px;white-space:nowrap;border-bottom:1px solid transparent}
 nav a.cur,nav a:hover{color:var(--a);border-color:var(--a)}
 #th{background:none;border:1px solid var(--ln);color:var(--a);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:14px}
