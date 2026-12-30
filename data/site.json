@@ -18,5 +18,13 @@
     "integrale": true,
     "kairos": true,
     "acheter": true
+  },
+  "libelles": {
+    "vent": "Vent",
+    "poemes": "Poèmes",
+    "pierres": "Pierres maîtresses",
+    "du_blog": "Du blog",
+    "tonalite": "Tonalité",
+    "musique": "Références musicales"
   }
 }

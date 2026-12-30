@@ -89,11 +89,12 @@ footer{text-align:center;padding:30px 20px 50px;font:italic 400 18px 'Cormorant 
 .rs a{color:var(--mut);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
 .rs a:hover,.rs a[aria-current]{color:var(--a);border-color:var(--a)}
 .blg{text-align:center;margin:10px 0 0}.blg a{color:var(--a)}
+.eb.meta{margin:14px 0 0}q .sig{display:block;margin-top:10px;font:italic 400 15px Merriweather,Georgia,serif;color:var(--mut)}
 .cv{display:block;max-width:100%;height:auto;margin:0 0 24px;border:1px solid var(--ln)}
 </style>
 </head>
 <body>
-<header><a class="br" id="br" href="#accueil"></a><nav id="nav"></nav><button id="th" aria-label="Changer de thème">◐</button></header>
+<header><a class="br" id="br" href="/"></a><nav id="nav"></nav><button id="th" aria-label="Changer de thème">◐</button></header>
 <main id="m"></main>
 <footer><div class="rs" id="rs" role="navigation" aria-label="Les sites JyDiel In-Time"><a href="https://jydielintime.com">Blog</a><span aria-hidden="true">·</span><a href="https://books.jydielintime.com/" aria-current="page">Livres</a><span aria-hidden="true">·</span><a href="https://links.jydielintime.com" target="_blank" rel="noopener">Liens</a></div><div id="ft"></div></footer>
 <script>
@@ -114,7 +115,7 @@ function bl(L){L=(L||[]).filter(function(l){return l.actif!==false&&l.url});
   return x.length?'<div class="bf"><small>'+E(D.achats['label_'+f])+'</small>'+x.map(function(a){return '<a class="btn" href="'+E(a.url)+'" target="_blank" rel="noopener">'+E(a.boutique||'Acheter')+' ↗</a>'}).join('')+'</div>':''}).join('')}
 function btn(k){return bl((D.achats.liens||[]).filter(function(l){return l.livre===k}))}
 function blk(h){return '<div class="buy"><h2>'+E(D.achats.titre_bloc)+'</h2>'+h+'</div>'}
-function pn(a,b){return '<div class="pn">'+(a?'<a href="#'+a[0]+'">← '+E(a[1])+'</a>':'<span></span>')+(b?'<a href="#'+b[0]+'">'+E(b[1])+' →</a>':'<span></span>')+'</div>'}
+function pn(a,b){return '<div class="pn">'+(a?'<a href="'+U(a[0])+'">← '+E(a[1])+'</a>':'<span></span>')+(b?'<a href="'+U(b[0])+'">'+E(b[1])+' →</a>':'<span></span>')+'</div>'}
 function sl(s){return String(s||'').replace(/[^a-z0-9-]/gi,'')}
 function render(){
  var S=D.site,H=D.home,T=D.tomes,N=D.integrale,A=D.achats,K=D.kairos,sc=S.sections||{};
@@ -122,32 +123,48 @@ function render(){
  var KR=(K.recueils||[]).filter(function(m){return m.publie!==false&&sl(m.slug)});
  var LB={accueil:S.retour_accueil||S.nav_accueil,integrale:N.title,kairos:K.titre,acheter:A.titre},NL={accueil:S.nav_accueil,integrale:S.nav_integrale,kairos:K.titre,acheter:S.nav_acheter};
  R.forEach(function(r,i){LB[r]=T[i].title;NL[r]=T[i].nav});
- LT=LB;KR.forEach(function(m){LT['kairos-'+sl(m.slug)]=m.titre});
+ LT={};for(var lk in LB)LT[lk]=LB[lk];R.forEach(function(r,i){if(T[i].sous_titre)LT[r]=T[i].title+' · '+T[i].sous_titre});KR.forEach(function(m){LT['kairos-'+sl(m.slug)]=m.titre});
  O=['accueil'].concat(R,['integrale','kairos','acheter']).filter(vis);
  B={};O.forEach(function(k){var i=R.indexOf(k);B[k]=i<0?'':'t'+(i+1)});
  function pg(k){var i=O.indexOf(k),n=O[(i+1)%O.length];return pn(i>0?[O[i-1],LB[O[i-1]]]:null,O.length>1?[n,LB[n]]:null)}
  document.getElementById('br').textContent=S.brand||'';
- document.getElementById('nav').innerHTML=O.map(function(k){return '<a href="#'+k+'">'+E(NL[k])+'</a>'}).join('');
+ document.getElementById('nav').innerHTML=O.map(function(k){return '<a href="'+U(k)+'">'+E(NL[k])+'</a>'}).join('');
  document.getElementById('ft').innerHTML=E(S.footer)+'<br>'+E(S.signature);
  var rs=document.getElementById('rs').getElementsByTagName('a');if(S.reseau_blog)rs[0].textContent=S.reseau_blog;if(S.reseau_livres)rs[1].textContent=S.reseau_livres;if(S.reseau_liens)rs[2].textContent=S.reseau_liens;
  var h='';
- if(vis('accueil'))h+='<section class="v" data-v="accueil"><p class="eb">'+E(H.eyebrow)+'</p><h1>'+E(H.title)+'</h1><p class="sub">'+E(H.subtitle)+'</p><div class="bar"></div><q>'+E(H.quote)+'</q><p class="lead">'+E(H.intro1)+'</p><p>'+E(H.intro2)+'</p><h2>'+E(H.map_titre)+'</h2><p>'+E(H.map_texte)+'</p><div class="grid">'+R.map(function(r,i){var t=T[i];return vis(r)?'<a class="card" href="#'+r+'" style="--ca:'+E(t.couleur1)+';--cb:'+E(t.couleur2)+'"><small>'+E(t.num)+'</small><b>'+E(t.title)+'</b><span>'+E(t.periode)+'<br>'+E(t.traverse)+'</span></a>':''}).join('')+'</div>'+(vis('integrale')?'<p style="text-align:center"><a href="#integrale" style="color:var(--a)">'+E(H.cta)+'</a></p>':'')+(H.lien_blog?'<p class="blg"><a href="https://jydielintime.com">'+E(H.lien_blog)+'</a></p>':'')+'</section>';
- R.forEach(function(r,i){if(!vis(r))return;var t=T[i];
-  h+='<section class="v" data-v="'+r+'"><p class="eb">'+E(t.num)+'</p><h1>'+E(t.title)+'</h1><p class="sub">'+E(t.periode)+' · '+E(t.traverse)+'</p><div class="bar"></div><p class="lead">'+E(t.lead)+'</p><dl><div><dt>Tonalité</dt><dd>'+E(t.tonalite)+'</dd></div><div><dt>'+E(t.couleur_label)+'</dt><dd><span class="dots"><i style="background:'+E(t.couleur1)+'"></i><i style="background:'+E(t.couleur2)+'"></i></span>'+E(t.couleur_texte)+'</dd></div><div><dt>Références musicales</dt><dd>'+E(t.musique)+'</dd></div></dl>'+blk(btn(r))+pg(r)+'</section>'});
+ if(vis('accueil'))h+='<section class="v" data-v="accueil"><p class="eb">'+E(H.eyebrow)+'</p><h1>'+E(H.title)+'</h1><p class="sub">'+E(H.subtitle)+'</p><div class="bar"></div><q>'+E(H.quote)+'</q><p class="lead">'+E(H.intro1)+'</p><p>'+E(H.intro2)+'</p><h2>'+E(H.map_titre)+'</h2><p>'+E(H.map_texte)+'</p><div class="grid">'+R.map(function(r,i){var t=T[i];return vis(r)?'<a class="card" href="'+U(r)+'" style="--ca:'+E(t.couleur1)+';--cb:'+E(t.couleur2)+'"><small>'+E(t.num)+'</small><b>'+E(t.title)+'</b><span>'+(t.sous_titre?E(t.sous_titre)+'<br>':'')+[t.traverse,t.periode].filter(Boolean).map(E).join(' · ')+'</span></a>':''}).join('')+'</div>'+(vis('integrale')?'<p style="text-align:center"><a href="'+U('integrale')+'" style="color:var(--a)">'+E(H.cta)+'</a></p>':'')+(H.lien_blog?'<p class="blg"><a href="https://jydielintime.com">'+E(H.lien_blog)+'</a></p>':'')+'</section>';
+ R.forEach(function(r,i){if(!vis(r))return;var t=T[i],lb=S.libelles||{};
+  function row(l,v,html){return v?'<div><dt>'+E(l)+'</dt><dd>'+(html||E(v))+'</dd></div>':''}
+  var cit=t.citation?'<q>'+E(t.citation).replace(/ \/ /g,'<br>')+(t.citation_signature?'<small class="sig">— '+E(t.citation_signature)+'</small>':'')+'</q>':'';
+  var col=(t.couleur1||t.couleur2||t.couleur_texte)?row(t.couleur_label||'Couleur',1,'<span class="dots"><i style="background:'+E(t.couleur1)+'"></i><i style="background:'+E(t.couleur2)+'"></i></span>'+E(t.couleur_texte)):'';
+  var rows=row(lb.vent||'Vent',t.vent)+row(lb.poemes||'Poèmes',t.poemes)+row(lb.pierres||'Pierres maîtresses',t.pierres)+row(lb.du_blog||'Du blog',t.du_blog)+row(lb.tonalite||'Tonalité',t.tonalite)+col+row(lb.musique||'Références musicales',t.musique);
+  h+='<section class="v" data-v="'+r+'"><p class="eb">'+E(t.num)+'</p><h1>'+E(t.title)+'</h1>'+(t.sous_titre?'<p class="sub">'+E(t.sous_titre)+'</p>':'')+'<p class="eb meta">'+[t.traverse,t.periode].filter(Boolean).map(E).join(' · ')+'</p><div class="bar"></div>'+cit+'<p class="lead">'+E(t.lead)+'</p>'+(rows?'<dl>'+rows+'</dl>':'')+blk(btn(r))+pg(r)+'</section>'});
  if(vis('integrale'))h+='<section class="v" data-v="integrale"><p class="eb">'+E(N.eyebrow)+'</p><h1>'+E(N.title)+'</h1><div class="bar"></div>'+md(N.corps)+blk(btn('integrale'))+pg('integrale')+'</section>';
  if(vis('kairos')){
-  h+='<section class="v" data-v="kairos"><h1>'+E(K.titre)+'</h1><div class="bar"></div><p class="lead">'+E(K.intro)+'</p>'+(KR.length?'<div class="grid">'+KR.map(function(m){return '<a class="card" href="#kairos-'+sl(m.slug)+'" style="--ca:var(--a);--cb:var(--b)"><small>'+E(m.date)+'</small><b>'+E(m.titre)+'</b><span>'+E(m.resume)+'</span></a>'}).join('')+'</div>':'<p class="soon">'+E(K.vide)+'</p>')+pg('kairos')+'</section>';
+  h+='<section class="v" data-v="kairos"><h1>'+E(K.titre)+'</h1><div class="bar"></div><p class="lead">'+E(K.intro)+'</p>'+(KR.length?'<div class="grid">'+KR.map(function(m){return '<a class="card" href="'+U('kairos-'+sl(m.slug))+'" style="--ca:var(--a);--cb:var(--b)"><small>'+E(m.date)+'</small><b>'+E(m.titre)+'</b><span>'+E(m.resume)+'</span></a>'}).join('')+'</div>':'<p class="soon">'+E(K.vide)+'</p>')+pg('kairos')+'</section>';
   KR.forEach(function(m){var s=sl(m.slug);B['kairos-'+s]='';
    h+='<section class="v" data-v="kairos-'+s+'"><p class="eb">'+E(m.date||K.titre)+'</p><h1>'+E(m.titre)+'</h1>'+(m.resume?'<p class="sub">'+E(m.resume)+'</p>':'')+'<div class="bar"></div>'+(m.image?'<img class="cv" alt="" src="'+E(m.image)+'">':'')+md(m.corps)+((m.liens||[]).length?blk(bl(m.liens)):'')+pn(['kairos',K.titre],null)+'</section>'})}
  if(vis('acheter'))h+='<section class="v" data-v="acheter"><h1>'+E(A.titre)+'</h1><div class="bar"></div><p class="lead">'+E(A.intro)+'</p>'+R.map(function(r,i){return vis(r)?'<h3>'+E(T[i].title)+'</h3>'+btn(r):''}).join('')+(vis('integrale')?'<h3>'+E(N.title)+'</h3>'+btn('integrale'):'')+pg('acheter')+'</section>';
  document.getElementById('m').innerHTML=h}
-function go(){var h=(location.hash||'#accueil').slice(1);if(!(h in B))h=O[0]||'';
+/* Adresses réelles (doivent rester identiques à functions/_middleware.js). Les clés internes (ete, desert…) ne changent pas : achats.json et site.json restent valables. */
+var P={accueil:'/',ete:'/notos',desert:'/argeste',oasis:'/boree',printemps:'/zephyr',integrale:'/integrale',kairos:'/kairos',acheter:'/acheter'};
+function U(k){if(k in P)return P[k];if(String(k).indexOf('kairos-')===0)return '/kairos/'+String(k).slice(7);return '/'}
+function K2(p){p=String(p||'').replace(/\/+$/,'')||'/';for(var k in P)if(P[k]===p)return k;var m=p.match(/^\/kairos\/([^\/]+)$/);return m?'kairos-'+sl(m[1]):null}
+function cle(){var h=location.hash.slice(1),k;
+ if(h){try{h=decodeURIComponent(h)}catch(e){}k=(h in B)?h:K2('/'+h.replace(/^\/+/,''));return k===null?'':k}
+ k=K2(location.pathname);return k===null?'':k}
+function go(){var h=cle();if(!(h in B))h=O[0]||'';
+ var u=U(h);if(location.pathname!==u||location.hash){try{history.replaceState(null,'',u)}catch(e){}}
  document.body.className=B[h]||'';
  var tt=(h&&h!=='accueil'&&LT&&LT[h])?String(LT[h]).replace(/<[^>]*>/g,'')+' — ':'';document.title=tt+((D.home&&D.home.title)||'Cœur assaisonné')+' — JyDiel In-Time';
  document.querySelectorAll('.v').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-v')===h)});
- document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')==='#'+h)});
+ document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')===U(h))});
  window.scrollTo(0,0)}
 addEventListener('hashchange',go);
+addEventListener('popstate',go);
+document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a||a.target||a.origin!==location.origin)return;
+ var k=K2(a.pathname);if(k===null)return;e.preventDefault();if(a.pathname!==location.pathname)history.pushState(null,'',a.pathname);go()});
 document.getElementById('th').onclick=function(){var r=document.documentElement,c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.setAttribute('data-theme',c==='dark'?'light':'dark')};
 Promise.all(['site','home','integrale','achats','tome1','tome2','tome3','tome4','kairos'].map(J)).then(function(a){D={site:a[0],home:a[1],integrale:a[2],achats:a[3],tomes:[a[4],a[5],a[6],a[7]],kairos:a[8]};render();go()});
 </script>

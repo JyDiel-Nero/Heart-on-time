@@ -25,15 +25,26 @@ collections:
           - {name: reseau_blog, label: "Pied de page, liens entre les sites : libellé Blog", widget: string, required: false, default: "Blog"}
           - {name: reseau_livres, label: "Pied de page, liens entre les sites : libellé Livres", widget: string, required: false, default: "Livres"}
           - {name: reseau_liens, label: "Pied de page, liens entre les sites : libellé Liens", widget: string, required: false, default: "Liens"}
+          - name: libelles
+            label: "Intitulés des fiches des recueils"
+            widget: object
+            required: false
+            fields:
+              - {name: vent, label: "Vent", widget: string, default: "Vent"}
+              - {name: poemes, label: "Poèmes", widget: string, default: "Poèmes"}
+              - {name: pierres, label: "Pierres maîtresses", widget: string, default: "Pierres maîtresses"}
+              - {name: du_blog, label: "Du blog", widget: string, default: "Du blog"}
+              - {name: tonalite, label: "Tonalité", widget: string, default: "Tonalité"}
+              - {name: musique, label: "Références musicales", widget: string, default: "Références musicales"}
           - name: sections
             label: "Sections visibles (décocher pour masquer)"
             widget: object
             fields:
               - {name: accueil, label: "Le Cadran (accueil)", widget: boolean, default: true}
-              - {name: ete, label: "Tome 1", widget: boolean, default: true}
-              - {name: desert, label: "Tome 2", widget: boolean, default: true}
-              - {name: oasis, label: "Tome 3", widget: boolean, default: true}
-              - {name: printemps, label: "Tome 4", widget: boolean, default: true}
+              - {name: ete, label: "Notos (I)", widget: boolean, default: true}
+              - {name: desert, label: "Argeste (II)", widget: boolean, default: true}
+              - {name: oasis, label: "Borée (III)", widget: boolean, default: true}
+              - {name: printemps, label: "Zéphyr (IV)", widget: boolean, default: true}
               - {name: integrale, label: "L’Intégrale", widget: boolean, default: true}
               - {name: kairos, label: "Kaïros", widget: boolean, default: true}
               - {name: acheter, label: "Acheter", widget: boolean, default: true}
@@ -62,24 +73,31 @@ collections:
     label: "Les quatre tomes"
     files:
       - name: tome1
-        label: "Tome 1 — or et blanc"
+        label: "Recueil I — Notos"
         file: data/tome1.json
         fields: &tome
           - {name: nav, label: "Libellé du menu", widget: string}
-          - {name: num, label: "Numéro (ex. Recueil 1)", widget: string}
-          - {name: title, label: "Titre du recueil", widget: string}
-          - {name: periode, label: "Période", widget: string}
-          - {name: traverse, label: "Ce que le recueil traverse", widget: string}
+          - {name: num, label: "Numéro (ex. Recueil I)", widget: string}
+          - {name: title, label: "Nom du recueil (ex. Notos)", widget: string}
+          - {name: sous_titre, label: "Sous-titre (ex. Mémoire d’un autre été)", widget: string, required: false}
+          - {name: periode, label: "Années (ex. 2013 — 2021)", widget: string}
+          - {name: traverse, label: "Saison (ex. Saison 1 · Le désert)", widget: string}
+          - {name: vent, label: "Vent", widget: string, required: false}
+          - {name: citation, label: "Vers-phare (« / » entre les vers)", widget: string, required: false}
+          - {name: citation_signature, label: "Signature du vers-phare", widget: string, required: false}
           - {name: lead, label: "Texte de présentation", widget: text}
-          - {name: tonalite, label: "Tonalité", widget: string}
+          - {name: poemes, label: "Nombre de poèmes", widget: string, required: false}
+          - {name: pierres, label: "Pierres maîtresses", widget: string, required: false}
+          - {name: du_blog, label: "Textes du blog", widget: string, required: false}
+          - {name: tonalite, label: "Tonalité (vide = masqué)", widget: string, required: false}
           - {name: couleur_label, label: "Intitulé « Couleur »", widget: string}
           - {name: couleur_texte, label: "Couleurs (texte)", widget: string}
           - {name: couleur1, label: "Pastille 1", widget: color}
           - {name: couleur2, label: "Pastille 2", widget: color}
-          - {name: musique, label: "Références musicales", widget: string}
-      - {name: tome2, label: "Tome 2 — ocre et terra cotta", file: data/tome2.json, fields: *tome}
-      - {name: tome3, label: "Tome 3 — bleu nuit et argent", file: data/tome3.json, fields: *tome}
-      - {name: tome4, label: "Tome 4 — vert tendre et rose", file: data/tome4.json, fields: *tome}
+          - {name: musique, label: "Références musicales (vide = masqué)", widget: string, required: false}
+      - {name: tome2, label: "Recueil II — Argeste", file: data/tome2.json, fields: *tome}
+      - {name: tome3, label: "Recueil III — Borée", file: data/tome3.json, fields: *tome}
+      - {name: tome4, label: "Recueil IV — Zéphyr", file: data/tome4.json, fields: *tome}
   - name: kairos
     label: "Kaïros (mini-recueils)"
     files:
@@ -96,7 +114,7 @@ collections:
             add_to_top: true
             summary: "{{fields.titre}} · {{fields.date}}"
             fields:
-              - {name: slug, label: "Identifiant (adresse : #kairos-identifiant)", widget: string, pattern: ["^[a-z0-9-]+$", "Minuscules, chiffres et tirets uniquement"]}
+              - {name: slug, label: "Identifiant (adresse : /kairos/identifiant)", widget: string, pattern: ["^[a-z0-9-]+$", "Minuscules, chiffres et tirets uniquement"]}
               - {name: titre, label: "Titre", widget: string}
               - {name: date, label: "Date (texte libre)", widget: string, required: false}
               - {name: resume, label: "Résumé (une ou deux phrases)", widget: text, required: false}
@@ -132,7 +150,7 @@ collections:
             widget: list
             summary: "{{fields.livre}} · {{fields.format}} · {{fields.boutique}}"
             fields:
-              - {name: livre, label: "Livre", widget: select, options: [{label: "Tome 1", value: ete}, {label: "Tome 2", value: desert}, {label: "Tome 3", value: oasis}, {label: "Tome 4", value: printemps}, {label: "L’Intégrale", value: integrale}]}
+              - {name: livre, label: "Livre", widget: select, options: [{label: "Notos (I)", value: ete}, {label: "Argeste (II)", value: desert}, {label: "Borée (III)", value: oasis}, {label: "Zéphyr (IV)", value: printemps}, {label: "L’Intégrale", value: integrale}]}
               - {name: format, label: "Format", widget: select, options: [{label: "Livre numérique", value: numerique}, {label: "Livre physique", value: physique}]}
               - {name: boutique, label: "Nom de la boutique (texte du bouton)", widget: string}
               - {name: url, label: "Lien (https://…)", widget: string}

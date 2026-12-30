@@ -2,5 +2,36 @@
   "titre": "Kaïros",
   "intro": "Mini-recueils publiés en dehors de l’Intégrale.",
   "vide": "Aucun mini-recueil pour le moment.",
-  "recueils": []
+  "recueils": [
+    {
+      "slug": "gouters-ecourtes",
+      "titre": "Kaïros I · Goûters écourtés",
+      "date": "2019 — 2024",
+      "resume": "Petits poèmes à lire en une bouchée.",
+      "image": "",
+      "corps": "Seize textes brefs, de quatre à douze vers, classés selon les quatre vents de Cœur assaisonné.\n\n> « Mon âme, calme-toi / Sur les bords du chemin / Assieds-toi et regarde / Le monde passer sans toi. » — J.y.D. · 22 mars 2020",
+      "liens": [],
+      "publie": true
+    },
+    {
+      "slug": "sentences-ecourtees",
+      "titre": "Kaïros II · Sentences écourtées",
+      "date": "2019 — 2024",
+      "resume": "Formules brèves des quatre vents.",
+      "image": "",
+      "corps": "Trente et une formules, d’un à quatre vers : des vérités qui n’ont pas besoin de long discours.\n\n> « Le cercle de l’amour est infini. » — J.y.D. · 27 février 2020",
+      "liens": [],
+      "publie": true
+    },
+    {
+      "slug": "sueur-des-relectures",
+      "titre": "Kaïros III · Sueur des relectures",
+      "date": "2013 — 2023",
+      "resume": "Inédits, fragments et variations.",
+      "image": "",
+      "corps": "Les textes de Soul Records restés hors de la tétralogie. Ils ne sont pas rejetés : ils attendent ici leur relecture.\n\n> « Le poète est l’observateur / Il est aussi le télescope » — J.y.D. · 21 novembre 2022",
+      "liens": [],
+      "publie": true
+    }
+  ]
 }
