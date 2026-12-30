@@ -17,5 +17,10 @@
   "citation_signature": "J.y.D. · 11 décembre 2023",
   "poemes": "24",
   "pierres": "Créé pour une raison · Versatile mais pas volatile · Nos forces deviennent faiblesses",
-  "du_blog": "Fils · Et une, et deux, et…"
+  "du_blog": "Fils · Et une, et deux, et…",
+  "fond_jour": "#f3faee",
+  "accent_jour": "#4f8a3c",
+  "fond_nuit": "#0d1a12",
+  "accent_nuit": "#b5d99c",
+  "image_partage": ""
 }

@@ -17,5 +17,10 @@
   "citation_signature": "J.y.D. · extrait d’Aveu, 24 avril 2023",
   "poemes": "82",
   "pierres": "Tout n’est que grâce de ta part · Je ne cours pas · Merci car tu m’as lavé",
-  "du_blog": "Aveu · Mon Armature · Là est mon privilège"
+  "du_blog": "Aveu · Mon Armature · Là est mon privilège",
+  "fond_jour": "#eef1f7",
+  "accent_jour": "#1c2b4b",
+  "fond_nuit": "#0a1226",
+  "accent_nuit": "#c0c8d6",
+  "image_partage": ""
 }

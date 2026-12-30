@@ -1,0 +1,46 @@
+{
+  "titre": "Yeay · Year After Year",
+  "nav": "Yeay",
+  "intro": "Compilation annuelle de gratitude.",
+  "vide": "Aucun volume pour le moment.",
+  "fond_jour": "#f6f2fa",
+  "accent_jour": "#5b3a7a",
+  "fond_nuit": "#140c1c",
+  "accent_nuit": "#c9b3e0",
+  "image_partage": "",
+  "recueils": [
+    {
+      "slug": "2016-2023",
+      "titre": "Yeay · 2016 — 2023 · Year After Year",
+      "date": "Décembre 2016 — décembre 2023",
+      "resume": "Les premiers mercis.",
+      "image": "",
+      "image_partage": "",
+      "corps": "Chaque mi-décembre, autour de son anniversaire, l’auteur écrit pour dire merci : un bilan poétique de l’année écoulée.\n\n> « Bien il paraît qu’aujourd’hui je prends un an / Même s’il n’en souffle pas grand vent / Pourtant au Dieu qui me donne la vie / Je m’incline et me permet de dire Merci » — J.y.D. · 16 décembre 2016",
+      "liens": [],
+      "publie": true
+    },
+    {
+      "slug": "2024",
+      "titre": "Yeay · 2024 · After 25 Years",
+      "date": "Novembre — décembre 2024",
+      "resume": "Growing Thanksgiving.",
+      "image": "",
+      "image_partage": "",
+      "corps": "Du 11 novembre au 17 décembre 2024, un poème presque chaque jour pour remercier, à l’approche des vingt-cinq ans.\n\n> « Vingt-cinq années finissent bientôt de s’écouler. / Dans un mois et quelques jours, / Le sablier aura laissé choir son dernier grain ; / Mais l’horloge, elle, poursuivra ses tours. » — J.y.D. · 11 novembre 2024",
+      "liens": [],
+      "publie": true
+    },
+    {
+      "slug": "2025",
+      "titre": "Yeay · 2025 · Year After Year 26",
+      "date": "Du jour 0 au jour 40 · 2025",
+      "resume": "Quarante jours de gratitude.",
+      "image": "",
+      "image_partage": "",
+      "corps": "Du 21 novembre au 31 décembre 2025, quarante jours de remerciements : un tour du monde avec l’Esprit du Père.\n\n> « Master of the times / Master of the seasons / You don’t do a thing / Without a reason » — J.y.D. · Jour 1, 22 novembre 2025",
+      "liens": [],
+      "publie": true
+    }
+  ]
+}

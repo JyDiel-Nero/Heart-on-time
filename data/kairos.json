@@ -11,7 +11,8 @@
       "image": "",
       "corps": "Seize textes brefs, de quatre à douze vers, classés selon les quatre vents de Cœur assaisonné.\n\n> « Mon âme, calme-toi / Sur les bords du chemin / Assieds-toi et regarde / Le monde passer sans toi. » — J.y.D. · 22 mars 2020",
       "liens": [],
-      "publie": true
+      "publie": true,
+      "image_partage": ""
     },
     {
       "slug": "sentences-ecourtees",
@@ -21,7 +22,8 @@
       "image": "",
       "corps": "Trente et une formules, d’un à quatre vers : des vérités qui n’ont pas besoin de long discours.\n\n> « Le cercle de l’amour est infini. » — J.y.D. · 27 février 2020",
       "liens": [],
-      "publie": true
+      "publie": true,
+      "image_partage": ""
     },
     {
       "slug": "sueur-des-relectures",
@@ -31,7 +33,8 @@
       "image": "",
       "corps": "Les textes de Soul Records restés hors de la tétralogie. Ils ne sont pas rejetés : ils attendent ici leur relecture.\n\n> « Le poète est l’observateur / Il est aussi le télescope » — J.y.D. · 21 novembre 2022",
       "liens": [],
-      "publie": true
+      "publie": true,
+      "image_partage": ""
     }
   ]
 }

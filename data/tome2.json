@@ -17,5 +17,10 @@
   "citation_signature": "J.y.D. · 5 janvier 2022",
   "poemes": "92",
   "pierres": "La patience est un chemin d’or · Les larmes d’un homme valent de l’or · Wade in the water",
-  "du_blog": "Longtemps · Un autre pas ?"
+  "du_blog": "Longtemps · Un autre pas ?",
+  "fond_jour": "#fbf2e9",
+  "accent_jour": "#b5651d",
+  "fond_nuit": "#1b0f08",
+  "accent_nuit": "#e08a3c",
+  "image_partage": ""
 }

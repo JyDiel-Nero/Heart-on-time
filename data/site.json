@@ -17,7 +17,8 @@
     "printemps": true,
     "integrale": true,
     "kairos": true,
-    "acheter": true
+    "acheter": true,
+    "yeay": true
   },
   "libelles": {
     "vent": "Vent",
@@ -26,5 +27,17 @@
     "du_blog": "Du blog",
     "tonalite": "Tonalité",
     "musique": "Références musicales"
-  }
+  },
+  "adresses": {
+    "ete": "notos",
+    "desert": "argeste",
+    "oasis": "boree",
+    "printemps": "zephyr",
+    "integrale": "integrale",
+    "kairos": "kairos",
+    "acheter": "acheter",
+    "yeay": "yeay"
+  },
+  "suffixe_titre": "JyDiel In-Time",
+  "image_partage": "https://jydielintime.com/images/clock.jpg"
 }

@@ -17,5 +17,10 @@
   "citation_signature": "J.y.D. · 8 mars 2020",
   "poemes": "127",
   "pierres": "Danse soleil · J’ai entraperçu un coin de ciel doré · Par amour pour toi seigneur",
-  "du_blog": "Ami ? · Chemin · Humain · Calme"
+  "du_blog": "Ami ? · Chemin · Humain · Calme",
+  "fond_jour": "#fffdf7",
+  "accent_jour": "#a8841f",
+  "fond_nuit": "#0c0a05",
+  "accent_nuit": "#d4af37",
+  "image_partage": ""
 }

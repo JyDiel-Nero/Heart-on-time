@@ -31,17 +31,20 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body.t1{--bg:#fffdf7;--ink:#2b2514;--mut:#7a6d4a;--a:#a8841f;--b:#fff;--card:#fff;--ln:rgba(168,132,31,.3)}
 body.t2{--bg:#fbf2e9;--ink:#2a1a10;--mut:#85604a;--a:#b5651d;--b:#c4553d;--card:#fff8f1;--ln:rgba(181,101,29,.3)}
 body.t3{--bg:#eef1f7;--ink:#14213d;--mut:#5b6478;--a:#1c2b4b;--b:#8e98ab;--card:#f8f9fc;--ln:rgba(28,43,75,.25)}
+body.ty{--bg:#f6f2fa;--ink:#241a2e;--mut:#6c5a7c;--a:#5b3a7a;--b:#b79ad4;--card:#fdfbff;--ln:rgba(91,58,122,.28)}
 body.t4{--bg:#f3faee;--ink:#1f2a22;--mut:#5e7262;--a:#4f8a3c;--b:#d9728b;--card:#fbfff8;--ln:rgba(79,138,60,.3)}
 @media(prefers-color-scheme:dark){
 :root:not([data-theme="light"]){color-scheme:dark;--bg:#03050a;--ink:#d9c9a3;--mut:#9a8c6a;--a:#e8c98a;--b:#c9a96e;--card:#080e1a;--ln:rgba(201,169,110,.22)}
 :root:not([data-theme="light"]) body.t1{--bg:#0c0a05;--ink:#f6f1e3;--mut:#bdb190;--a:#d4af37;--b:#fff;--card:#15120a;--ln:rgba(212,175,55,.3)}
 :root:not([data-theme="light"]) body.t2{--bg:#1b0f08;--ink:#f0dcc8;--mut:#c09a7c;--a:#e08a3c;--b:#e2725b;--card:#26150c;--ln:rgba(224,138,60,.3)}
 :root:not([data-theme="light"]) body.t3{--bg:#0a1226;--ink:#dfe5f0;--mut:#9aa6bd;--a:#c0c8d6;--b:#4a6aa8;--card:#101b36;--ln:rgba(192,200,214,.25)}
+:root:not([data-theme="light"]) body.ty{--bg:#140c1c;--ink:#ece3f4;--mut:#b4a3c6;--a:#c9b3e0;--b:#8a63b0;--card:#1e1229;--ln:rgba(201,179,224,.25)}
 :root:not([data-theme="light"]) body.t4{--bg:#0d1a12;--ink:#e4f1de;--mut:#9db79f;--a:#b5d99c;--b:#f2a7b8;--card:#142418;--ln:rgba(181,217,156,.28)}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#03050a;--ink:#d9c9a3;--mut:#9a8c6a;--a:#e8c98a;--b:#c9a96e;--card:#080e1a;--ln:rgba(201,169,110,.22)}
 :root[data-theme="dark"] body.t1{--bg:#0c0a05;--ink:#f6f1e3;--mut:#bdb190;--a:#d4af37;--b:#fff;--card:#15120a;--ln:rgba(212,175,55,.3)}
 :root[data-theme="dark"] body.t2{--bg:#1b0f08;--ink:#f0dcc8;--mut:#c09a7c;--a:#e08a3c;--b:#e2725b;--card:#26150c;--ln:rgba(224,138,60,.3)}
 :root[data-theme="dark"] body.t3{--bg:#0a1226;--ink:#dfe5f0;--mut:#9aa6bd;--a:#c0c8d6;--b:#4a6aa8;--card:#101b36;--ln:rgba(192,200,214,.25)}
+:root[data-theme="dark"] body.ty{--bg:#140c1c;--ink:#ece3f4;--mut:#b4a3c6;--a:#c9b3e0;--b:#8a63b0;--card:#1e1229;--ln:rgba(201,179,224,.25)}
 :root[data-theme="dark"] body.t4{--bg:#0d1a12;--ink:#e4f1de;--mut:#9db79f;--a:#b5d99c;--b:#f2a7b8;--card:#142418;--ln:rgba(181,217,156,.28)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.85 Merriweather,Georgia,serif;transition:background .5s,color .5s}
@@ -118,14 +121,16 @@ function blk(h){return '<div class="buy"><h2>'+E(D.achats.titre_bloc)+'</h2>'+h+
 function pn(a,b){return '<div class="pn">'+(a?'<a href="'+U(a[0])+'">← '+E(a[1])+'</a>':'<span></span>')+(b?'<a href="'+U(b[0])+'">'+E(b[1])+' →</a>':'<span></span>')+'</div>'}
 function sl(s){return String(s||'').replace(/[^a-z0-9-]/gi,'')}
 function render(){
- var S=D.site,H=D.home,T=D.tomes,N=D.integrale,A=D.achats,K=D.kairos,sc=S.sections||{};
+ adresses(D.site.adresses);palette(D.tomes,D.yeay);
+ var S=D.site,H=D.home,T=D.tomes,N=D.integrale,A=D.achats,K=D.kairos,Y=D.yeay||{},sc=S.sections||{};
  function vis(k){return sc[k]!==false}
- var KR=(K.recueils||[]).filter(function(m){return m.publie!==false&&sl(m.slug)});
- var LB={accueil:S.retour_accueil||S.nav_accueil,integrale:N.title,kairos:K.titre,acheter:A.titre},NL={accueil:S.nav_accueil,integrale:S.nav_integrale,kairos:K.titre,acheter:S.nav_acheter};
+ function pub(C){return (C.recueils||[]).filter(function(m){return m.publie!==false&&sl(m.slug)})}
+ var KR=pub(K),YR=Y.titre?pub(Y):[];if(!Y.titre)sc.yeay=false;
+ var LB={accueil:S.retour_accueil||S.nav_accueil,integrale:N.title,kairos:K.titre,yeay:Y.titre,acheter:A.titre},NL={accueil:S.nav_accueil,integrale:S.nav_integrale,kairos:K.titre,yeay:Y.nav||Y.titre,acheter:S.nav_acheter};
  R.forEach(function(r,i){LB[r]=T[i].title;NL[r]=T[i].nav});
- LT={};for(var lk in LB)LT[lk]=LB[lk];R.forEach(function(r,i){if(T[i].sous_titre)LT[r]=T[i].title+' · '+T[i].sous_titre});KR.forEach(function(m){LT['kairos-'+sl(m.slug)]=m.titre});
- O=['accueil'].concat(R,['integrale','kairos','acheter']).filter(vis);
- B={};O.forEach(function(k){var i=R.indexOf(k);B[k]=i<0?'':'t'+(i+1)});
+ LT={};for(var lk in LB)LT[lk]=LB[lk];R.forEach(function(r,i){if(T[i].sous_titre)LT[r]=T[i].title+' · '+T[i].sous_titre});KR.forEach(function(m){LT['kairos-'+sl(m.slug)]=m.titre});YR.forEach(function(m){LT['yeay-'+sl(m.slug)]=m.titre});
+ O=['accueil'].concat(R,['integrale','kairos','yeay','acheter']).filter(vis);
+ B={};O.forEach(function(k){var i=R.indexOf(k);B[k]=i<0?(k==='yeay'?'ty':''):'t'+(i+1)});
  function pg(k){var i=O.indexOf(k),n=O[(i+1)%O.length];return pn(i>0?[O[i-1],LB[O[i-1]]]:null,O.length>1?[n,LB[n]]:null)}
  document.getElementById('br').textContent=S.brand||'';
  document.getElementById('nav').innerHTML=O.map(function(k){return '<a href="'+U(k)+'">'+E(NL[k])+'</a>'}).join('');
@@ -140,23 +145,51 @@ function render(){
   var rows=row(lb.vent||'Vent',t.vent)+row(lb.poemes||'Poèmes',t.poemes)+row(lb.pierres||'Pierres maîtresses',t.pierres)+row(lb.du_blog||'Du blog',t.du_blog)+row(lb.tonalite||'Tonalité',t.tonalite)+col+row(lb.musique||'Références musicales',t.musique);
   h+='<section class="v" data-v="'+r+'"><p class="eb">'+E(t.num)+'</p><h1>'+E(t.title)+'</h1>'+(t.sous_titre?'<p class="sub">'+E(t.sous_titre)+'</p>':'')+'<p class="eb meta">'+[t.traverse,t.periode].filter(Boolean).map(E).join(' · ')+'</p><div class="bar"></div>'+cit+'<p class="lead">'+E(t.lead)+'</p>'+(rows?'<dl>'+rows+'</dl>':'')+blk(btn(r))+pg(r)+'</section>'});
  if(vis('integrale'))h+='<section class="v" data-v="integrale"><p class="eb">'+E(N.eyebrow)+'</p><h1>'+E(N.title)+'</h1><div class="bar"></div>'+md(N.corps)+blk(btn('integrale'))+pg('integrale')+'</section>';
- if(vis('kairos')){
-  h+='<section class="v" data-v="kairos"><h1>'+E(K.titre)+'</h1><div class="bar"></div><p class="lead">'+E(K.intro)+'</p>'+(KR.length?'<div class="grid">'+KR.map(function(m){return '<a class="card" href="'+U('kairos-'+sl(m.slug))+'" style="--ca:var(--a);--cb:var(--b)"><small>'+E(m.date)+'</small><b>'+E(m.titre)+'</b><span>'+E(m.resume)+'</span></a>'}).join('')+'</div>':'<p class="soon">'+E(K.vide)+'</p>')+pg('kairos')+'</section>';
-  KR.forEach(function(m){var s=sl(m.slug);B['kairos-'+s]='';
-   h+='<section class="v" data-v="kairos-'+s+'"><p class="eb">'+E(m.date||K.titre)+'</p><h1>'+E(m.titre)+'</h1>'+(m.resume?'<p class="sub">'+E(m.resume)+'</p>':'')+'<div class="bar"></div>'+(m.image?'<img class="cv" alt="" src="'+E(m.image)+'">':'')+md(m.corps)+((m.liens||[]).length?blk(bl(m.liens)):'')+pn(['kairos',K.titre],null)+'</section>'})}
+ function coll(k,C,L,cls){
+  h+='<section class="v" data-v="'+k+'"><h1>'+E(C.titre)+'</h1><div class="bar"></div><p class="lead">'+E(C.intro)+'</p>'+(L.length?'<div class="grid">'+L.map(function(m){return '<a class="card" href="'+U(k+'-'+sl(m.slug))+'" style="--ca:var(--a);--cb:var(--b)"><small>'+E(m.date)+'</small><b>'+E(m.titre)+'</b><span>'+E(m.resume)+'</span></a>'}).join('')+'</div>':'<p class="soon">'+E(C.vide)+'</p>')+pg(k)+'</section>';
+  L.forEach(function(m){var s=sl(m.slug);B[k+'-'+s]=cls;
+   h+='<section class="v" data-v="'+k+'-'+s+'"><p class="eb">'+E(m.date||C.titre)+'</p><h1>'+E(m.titre)+'</h1>'+(m.resume?'<p class="sub">'+E(m.resume)+'</p>':'')+'<div class="bar"></div>'+(m.image?'<img class="cv" alt="" src="'+E(m.image)+'">':'')+md(m.corps)+((m.liens||[]).length?blk(bl(m.liens)):'')+pn([k,C.titre],null)+'</section>'})}
+ if(vis('kairos'))coll('kairos',K,KR,'');
+ if(vis('yeay'))coll('yeay',Y,YR,'ty');
  if(vis('acheter'))h+='<section class="v" data-v="acheter"><h1>'+E(A.titre)+'</h1><div class="bar"></div><p class="lead">'+E(A.intro)+'</p>'+R.map(function(r,i){return vis(r)?'<h3>'+E(T[i].title)+'</h3>'+btn(r):''}).join('')+(vis('integrale')?'<h3>'+E(N.title)+'</h3>'+btn('integrale'):'')+pg('acheter')+'</section>';
  document.getElementById('m').innerHTML=h}
 /* Adresses réelles (doivent rester identiques à functions/_middleware.js). Les clés internes (ete, desert…) ne changent pas : achats.json et site.json restent valables. */
-var P={accueil:'/',ete:'/notos',desert:'/argeste',oasis:'/boree',printemps:'/zephyr',integrale:'/integrale',kairos:'/kairos',acheter:'/acheter'};
-function U(k){if(k in P)return P[k];if(String(k).indexOf('kairos-')===0)return '/kairos/'+String(k).slice(7);return '/'}
-function K2(p){p=String(p||'').replace(/\/+$/,'')||'/';for(var k in P)if(P[k]===p)return k;var m=p.match(/^\/kairos\/([^\/]+)$/);return m?'kairos-'+sl(m[1]):null}
+/* Adresses : modifiables dans le CMS (site.json → adresses). Les adresses par défaut (P0) restent toujours acceptées.
+   Les clés internes (ete, desert…) ne changent pas : achats.json et site.json restent valables. Même logique dans functions/_middleware.js. */
+var P0={accueil:'',ete:'notos',desert:'argeste',oasis:'boree',printemps:'zephyr',integrale:'integrale',kairos:'kairos',yeay:'yeay',acheter:'acheter'};
+var RES={admin:1,api:1,data:1,images:1,functions:1};
+var P={};
+function adresses(a){a=a||{};var vus={},k,v;P={accueil:'/'};
+ for(k in P0){if(k==='accueil')continue;v=String(a[k]||'').toLowerCase().replace(/[^a-z0-9-]/g,'');if(!v||vus[v]||RES[v])v=P0[k];vus[v]=1;P[k]='/'+v}}
+adresses();
+function U(k){if(k in P)return P[k];k=String(k);if(k.indexOf('kairos-')===0)return P.kairos+'/'+k.slice(7);if(k.indexOf('yeay-')===0)return P.yeay+'/'+k.slice(5);return '/'}
+function K2(p){p=String(p||'').replace(/\/+$/,'')||'/';var k,m,seg=p.split('/');
+ for(k in P)if(P[k]===p)return k;
+ for(k in P0)if(k!=='accueil'&&'/'+P0[k]===p)return k;
+ if(seg.length===3&&seg[2]){if('/'+seg[1]===P.kairos||seg[1]===P0.kairos)return 'kairos-'+sl(seg[2]);if('/'+seg[1]===P.yeay||seg[1]===P0.yeay)return 'yeay-'+sl(seg[2])}
+ return null}
+/* Couleurs des recueils : modifiables dans le CMS (tomeN.json → fond_jour, accent_jour, fond_nuit, accent_nuit) */
+function hex(c){c=String(c||'').trim();return /^#([0-9a-f]{3}){1,2}$/i.test(c)?c:''}
+function lum(c){c=c.slice(1);if(c.length===3)c=c.replace(/(.)/g,'$1$1');var r=[0,2,4].map(function(i){var v=parseInt(c.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*r[0]+0.7152*r[1]+0.0722*r[2]}
+function palette(T,Y){var css='';
+ T.concat([Y||{}]).forEach(function(t,i){var n=i<T.length?'body.t'+(i+1):'body.ty',j='',x='';
+  function bloc(fond,acc,sombre){var o='';fond=hex(fond);acc=hex(acc);
+   if(fond){var L=lum(fond);o+='--bg:'+fond+';--card:color-mix(in srgb,'+fond+' 90%,'+(L>0.4?'#fff':'#fff 10%')+');';
+    if(sombre!==(L<0.4))o+=L<0.4?'--ink:#f4ecdc;--mut:#c9bfa8;':'--ink:#1f1a12;--mut:#5e5440;'}
+   if(acc)o+='--a:'+acc+';--ln:color-mix(in srgb,'+acc+' 30%,transparent);';
+   return o}
+  j=bloc(t.fond_jour,t.accent_jour,false);x=bloc(t.fond_nuit,t.accent_nuit,true);
+  if(j)css+=n+'{'+j+'}';
+  if(x)css+='@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) '+n+'{'+x+'}}:root[data-theme="dark"] '+n+'{'+x+'}'});
+ var el=document.getElementById('pal');if(!el){el=document.createElement('style');el.id='pal';document.head.appendChild(el)}el.textContent=css}
+function suffixe(){var s=D.site||{};var v=('suffixe_titre' in s)?s.suffixe_titre:'JyDiel In-Time';return v?' — '+v:''}
 function cle(){var h=location.hash.slice(1),k;
  if(h){try{h=decodeURIComponent(h)}catch(e){}k=(h in B)?h:K2('/'+h.replace(/^\/+/,''));return k===null?'':k}
  k=K2(location.pathname);return k===null?'':k}
 function go(){var h=cle();if(!(h in B))h=O[0]||'';
  var u=U(h);if(location.pathname!==u||location.hash){try{history.replaceState(null,'',u)}catch(e){}}
  document.body.className=B[h]||'';
- var tt=(h&&h!=='accueil'&&LT&&LT[h])?String(LT[h]).replace(/<[^>]*>/g,'')+' — ':'';document.title=tt+((D.home&&D.home.title)||'Cœur assaisonné')+' — JyDiel In-Time';
+ var tt=(h&&h!=='accueil'&&LT&&LT[h])?String(LT[h]).replace(/<[^>]*>/g,'')+' — ':'';document.title=tt+((D.home&&D.home.title)||'Cœur assaisonné')+suffixe();
  document.querySelectorAll('.v').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-v')===h)});
  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('cur',a.getAttribute('href')===U(h))});
  window.scrollTo(0,0)}
@@ -166,7 +199,7 @@ document.addEventListener('click',function(e){if(e.defaultPrevented||e.button!==
  var a=e.target&&e.target.closest?e.target.closest('a'):null;if(!a||a.target||a.origin!==location.origin)return;
  var k=K2(a.pathname);if(k===null)return;e.preventDefault();if(a.pathname!==location.pathname)history.pushState(null,'',a.pathname);go()});
 document.getElementById('th').onclick=function(){var r=document.documentElement,c=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.setAttribute('data-theme',c==='dark'?'light':'dark')};
-Promise.all(['site','home','integrale','achats','tome1','tome2','tome3','tome4','kairos'].map(J)).then(function(a){D={site:a[0],home:a[1],integrale:a[2],achats:a[3],tomes:[a[4],a[5],a[6],a[7]],kairos:a[8]};render();go()});
+Promise.all(['site','home','integrale','achats','tome1','tome2','tome3','tome4','kairos','yeay'].map(J)).then(function(a){D={site:a[0],home:a[1],integrale:a[2],achats:a[3],tomes:[a[4],a[5],a[6],a[7]],kairos:a[8],yeay:a[9]};render();go()});
 </script>
 </body>
 </html>
