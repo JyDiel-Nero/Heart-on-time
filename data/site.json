@@ -3,31 +3,14 @@
   "nav_accueil": "Cadran",
   "nav_integrale": "Intégrale",
   "nav_acheter": "Acheter",
+  "retour_accueil": "Le Cadran",
   "footer": "La prochaine saison commence maintenant.",
   "signature": "J.Y.D. · JyDiel In-Time",
-  "retour_accueil": "Le Cadran",
   "reseau_blog": "Blog",
   "reseau_livres": "Livres",
   "reseau_liens": "Liens",
-  "sections": {
-    "accueil": true,
-    "ete": true,
-    "desert": true,
-    "oasis": true,
-    "printemps": true,
-    "integrale": true,
-    "kairos": true,
-    "acheter": true,
-    "yeay": true
-  },
-  "libelles": {
-    "vent": "Vent",
-    "poemes": "Poèmes",
-    "pierres": "Pierres maîtresses",
-    "du_blog": "Du blog",
-    "tonalite": "Tonalité",
-    "musique": "Références musicales"
-  },
+  "suffixe_titre": "JyDiel In-Time",
+  "image_partage": "https://jydielintime.com/images/clock.jpg",
   "adresses": {
     "ete": "notos",
     "desert": "argeste",
@@ -38,6 +21,23 @@
     "acheter": "acheter",
     "yeay": "yeay"
   },
-  "suffixe_titre": "JyDiel In-Time",
-  "image_partage": "https://jydielintime.com/images/clock.jpg"
+  "libelles": {
+    "vent": "Vent",
+    "poemes": "Poèmes",
+    "pierres": "Pierres maîtresses",
+    "du_blog": "Du blog",
+    "tonalite": "Tonalité",
+    "musique": "Références musicales"
+  },
+  "sections": {
+    "acheter": false,
+    "kairos": false,
+    "yeay": false,
+    "oasis": false,
+    "accueil": true,
+    "desert": false,
+    "ete": true,
+    "printemps": false,
+    "integrale": false
+  }
 }
